@@ -1,0 +1,25 @@
+name: Code Freeze Force sync from DEV to UAT
+
+on:
+  schedule:
+    # Runs every Monday (13:30 UTC / 8:30 AM EST / 7:00 PM IST)
+    - cron: "30 13 * * 1"
+  workflow_dispatch:
+
+jobs:
+  sync_uat_release_note:
+    runs-on: ubuntu-latest
+    steps:
+      # Checkout repository with full commit history
+      # Required for semantic versioning and changelog generation
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Get full history for version calculations
+
+      - name: Fetch main branch
+        run: |
+          git fetch origin main:main
+
+      - name: Force Push to UAT
+        run: git push -f origin dev:uat
