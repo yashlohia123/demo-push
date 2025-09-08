@@ -6,6 +6,8 @@ on:
     - cron: "30 13 * * 1"
   workflow_dispatch:
 
+permissions:
+    contents: write  # Required to push changes to the repository
 jobs:
   sync_uat_release_note:
     runs-on: ubuntu-latest
